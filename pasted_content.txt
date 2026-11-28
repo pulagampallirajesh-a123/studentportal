@@ -1,0 +1,363 @@
+Project Development Prompt: Student Academic Portal
+
+Act as a senior full-stack web developer and build a complete, functional, responsive web application named Student Academic Portal.
+
+The project must follow the requirements below exactly. Do not skip any feature, leave unfinished code, or create buttons that do not work. Build the complete application with a properly connected frontend, backend, and database.
+
+1. Project description
+
+The Student Academic Portal is a web-based application that allows students to view their academic information in one place.
+
+The portal must provide:
+
+- Student profiles
+- Subject-wise marks and examination results
+- Attendance summaries
+- Academic announcements
+- Semester details
+
+The system should also allow authorized administrators to manage student records, marks, attendance, announcements, and semester information.
+
+2. Technology stack
+
+Use the following technologies:
+
+- Frontend: React.js with Vite
+- Programming language: JavaScript
+- Styling: CSS with responsive design
+- Backend: Node.js and Express.js
+- Database: SQLite
+- Authentication: Secure session-based login using express-session
+- Password security: bcryptjs
+- API communication: REST API using JSON
+
+Use a simple and maintainable project structure. All technologies must work together correctly.
+
+Do not use unnecessary libraries or paid services. The application must run locally on a normal laptop without requiring an external database server.
+
+3. User roles and authentication
+
+Create two user roles:
+
+Student
+
+Students must be able to:
+
+- Log in using their student ID and password.
+- View only their own academic information.
+- View their profile, marks, attendance, announcements, and semester details.
+- Change their password securely.
+- Log out of their account.
+
+Administrator
+
+Administrators must be able to:
+
+- Log in using administrator credentials.
+- Add, edit, and delete student records.
+- Add and update subject marks.
+- Record and update attendance.
+- Publish, edit, and delete academic announcements.
+- Create and manage semester details.
+- View all student academic records.
+
+Implement proper authentication and authorization on the backend. Students must never be able to access or modify another student's data by changing a URL or API request.
+
+Create a secure initial administrator account and sample student accounts using environment variables or a database seeding script.
+
+Never store plain-text passwords in the database or expose passwords in API responses.
+
+4. Required application pages
+
+Create the following pages with a consistent, professional design.
+
+A. Login page
+
+Include:
+
+- Student ID or administrator username
+- Password
+- Show/hide password option
+- Login button
+- Appropriate error messages
+
+B. Student dashboard
+
+Display:
+
+- Student name and profile picture placeholder
+- Student ID
+- Department and section
+- Current semester
+- Overall attendance percentage
+- Latest examination results
+- Recent academic announcements
+
+Use dashboard cards and a clean layout.
+
+C. Student profile
+
+Display:
+
+- Student name
+- Enrollment number
+- Roll number
+- Department
+- Section
+- Email address
+- Contact number
+- Academic year
+- Current semester
+
+Allow students to update only the permitted profile fields.
+
+D. Subject marks
+
+Display a table containing:
+
+- Subject code
+- Subject name
+- Internal marks
+- External marks
+- Total marks
+- Maximum marks
+- Grade
+- Result status
+
+Calculate total marks and percentage correctly. Prevent invalid marks from being saved.
+
+E. Attendance summary
+
+Display:
+
+- Subject name
+- Total classes conducted
+- Classes attended
+- Classes missed
+- Attendance percentage
+
+Calculate attendance using:
+
+Attendance percentage = (Classes attended / Total classes conducted) × 100
+
+Handle zero classes correctly and never display NaN or Infinity.
+
+Display attendance using a simple progress bar and a summary card.
+
+F. Academic announcements
+
+Display announcements with:
+
+- Title
+- Description
+- Publication date
+- Category
+- Important announcement indicator
+
+Allow students to view announcements and administrators to manage them.
+
+G. Semester details
+
+Display:
+
+- Academic year
+- Semester number
+- Semester start date
+- Semester end date
+- Examination dates
+- Subjects
+- Semester status
+
+Show upcoming examinations and important academic dates.
+
+H. Administrator dashboard
+
+Create an administrator dashboard with navigation to all management pages.
+
+Provide working forms and tables for managing students, marks, attendance, announcements, and semesters.
+
+5. Database requirements
+
+Create the required SQLite database tables with proper primary keys, foreign keys, relationships, and constraints.
+
+Include at least the following tables:
+
+1. Users
+2. Students
+3. Subjects
+4. Semesters
+5. Student marks
+6. Attendance records
+7. Announcements
+
+Use a normalized database structure and avoid unnecessary duplication.
+
+Create a database initialization and seeding script that automatically creates the database tables and inserts sample data.
+
+Use realistic sample data for at least five students, five subjects, and two semesters.
+
+The sample data must include marks, attendance records, and announcements so that every dashboard feature can be tested immediately after installation.
+
+6. Backend and API requirements
+
+Create a properly organized Express.js backend.
+
+Implement REST API endpoints for:
+
+- Authentication and logout
+- Student profile retrieval and updates
+- Student marks retrieval and administration
+- Attendance retrieval and administration
+- Announcement retrieval and administration
+- Semester retrieval and administration
+- Student management
+
+Use appropriate HTTP methods and status codes.
+
+Validate all incoming requests on the backend.
+
+Use parameterized SQL queries to prevent SQL injection.
+
+Add centralized error handling and return consistent JSON responses.
+
+Protect administrator-only routes with role-based authorization.
+
+Use environment variables for configuration and secrets.
+
+7. Frontend requirements
+
+Create a modern and attractive user interface.
+
+The design should include:
+
+- Sidebar navigation
+- Top navigation bar
+- Dashboard cards
+- Tables with clear headings
+- Responsive layouts
+- Loading indicators
+- Empty states
+- Success and error messages
+- Confirmation before deleting records
+- Mobile-friendly navigation
+
+Use a professional academic theme with blue, white, and light gray colors.
+
+Use a consistent font, spacing, button style, and page layout.
+
+Make sure the application works correctly on desktop, tablet, and mobile screens.
+
+Do not use unnecessary animations or distracting visual effects.
+
+8. Validation and error handling
+
+Implement proper validation for every form.
+
+Examples:
+
+- Required fields cannot be empty.
+- Email addresses must be valid.
+- Student IDs must be unique.
+- Marks cannot be negative or exceed the maximum marks.
+- Attendance cannot be negative.
+- Classes attended cannot exceed total classes conducted.
+- Semester end dates cannot be earlier than start dates.
+- Invalid login attempts must display a clear error message.
+- Unauthorized users must not access protected pages.
+- Duplicate records must be handled correctly.
+
+Show useful error messages without exposing database errors, passwords, or sensitive information.
+
+9. Security requirements
+
+Implement:
+
+- Secure password hashing
+- Session-based authentication
+- HttpOnly session cookies
+- Appropriate session expiration
+- Backend authorization checks
+- Input validation and sanitization
+- Protection against SQL injection
+- Protection against unauthorized data access
+- Secure logout and session destruction
+
+Do not place secret keys or database credentials in frontend code.
+
+10. Testing requirements
+
+Before declaring the project complete, test the application thoroughly.
+
+Verify that:
+
+1. The application starts without errors.
+2. The database is created successfully.
+3. Sample accounts can log in.
+4. Invalid credentials are rejected.
+5. Students can view only their own records.
+6. Administrators can manage academic records.
+7. Marks and attendance calculations are correct.
+8. Invalid data is rejected.
+9. All navigation links and buttons work.
+10. Data remains available after restarting the server.
+11. The application works on mobile and desktop.
+12. All API endpoints return the correct responses.
+
+Create automated tests for important backend routes, authentication, authorization, and calculations.
+
+Run the tests and fix any errors before providing the final project.
+
+Do not claim that a test passed unless it was actually executed successfully.
+
+11. Project structure and setup
+
+Organize the project into separate frontend and backend directories.
+
+Provide:
+
+- Complete frontend source code
+- Complete backend source code
+- Database initialization script
+- Database seeding script
+- Environment variable example file
+- API route files
+- Authentication middleware
+- Database connection module
+- CSS files
+- Package configuration files
+- README.md with installation and usage instructions
+- Automated tests
+
+Include all necessary dependencies and exact commands to install and run the project.
+
+The application should start using simple commands such as:
+
+"npm install"
+
+"npm run dev"
+
+Provide separate commands for running the frontend and backend if required.
+
+Include instructions for creating the initial administrator account and logging in with the sample student accounts.
+
+Do not include real personal information or hardcoded production passwords.
+
+12. Final output requirements
+
+Generate the complete project, not just a design or explanation.
+
+Provide the following in order:
+
+1. Complete project folder structure.
+2. All required source code files.
+3. Database setup and sample data.
+4. Installation and execution instructions.
+5. Sample login credentials for local testing.
+6. Automated test results.
+7. A checklist confirming that every required feature is implemented.
+
+If working in an environment that supports file creation, create the actual project files and provide them as a downloadable ZIP.
+
+If a feature cannot be completed or tested in the available environment, clearly identify that limitation instead of pretending it works.
+
+Final instruction: Prioritize correctness, simplicity, security, and reliability. Ensure that the frontend, backend, and database are fully integrated. Do not omit code, invent test results, or leave placeholder functionality. Fix all errors discovered during testing and provide the final working application with clear instructions for running it locally.
