@@ -25,15 +25,16 @@ studentportal/
 
 ## Run locally
 
-1. Install Node.js 18+.
+1. Install Node.js 20.x.
 2. Copy `.env.example` to `.env` and set a long random `SESSION_SECRET`.
-3. Install dependencies with `npm install`.
-4. Start the unified app with `npm run dev`.
-5. Open `http://localhost:3000`.
+3. Open PowerShell in the project folder.
+4. Install dependencies with `npm install`.
+5. Start the complete app with `npm run dev`.
+6. Open `http://localhost:3000`.
 
 The first server start creates `data/portal.db`, all normalized tables, the initial administrator, five sample students, five subjects, two semesters, subject marks, attendance records, and announcements. Data persists across server restarts.
 
-For a production-style local run, use `npm run build` and then `npm start`. Run the automated checks with `npm test`.
+For a production-style local run, use `npm start`. Run the automated checks with `npm test`.
 
 ## Local demo credentials
 
